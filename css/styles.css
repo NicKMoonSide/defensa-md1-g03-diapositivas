@@ -272,3 +272,43 @@ body.overview .nav, body.overview .progress { display: none; }
   50% { background: var(--yel); } 66.66% { background: #fff; } 83.33% { background: var(--mint); }
 }
 @media print { .rot span, .arrow, .core { animation: none !important; } }
+
+/* ---------- Captura ---------- */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); }
+
+/* ---------- Laboratorio interactivo (diapositiva 17) ---------- */
+#lab { display: flex; gap: 26px; }
+.lab-left { width: 600px; flex: none; }
+#lab-graph { width: 600px; height: 420px; display: block; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
+.lab-log { font-size: 21px; line-height: 1.3; margin-top: 12px; min-height: 56px; color: #222; }
+.lab-right { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.lab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-group button {
+  font: 700 21px Arial, sans-serif; padding: 8px 14px; border: 2.5px solid var(--ink); border-radius: 10px;
+  background: #fff; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s, background .2s;
+}
+.lab-group button:hover { background: var(--yel); }
+.lab-group button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.lab-group button.on { background: var(--mint); }
+.lab-group button.act { background: var(--red); }
+.lab-crit { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 21px; }
+.lab-crit label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.lab-crit input { width: 20px; height: 20px; accent-color: var(--red); }
+.lab-info { font-size: 22px; line-height: 1.55; padding: 12px 18px; }
+.v-ok { color: #0E7A2F; font-weight: 700; } .v-bad { color: #C2260A; font-weight: 700; }
+.v-mid { color: #8A5A00; font-weight: 700; } .v-wait { color: #555; font-weight: 700; }
+
+#lab-graph .ledge { stroke: var(--ink); stroke-width: 3.5; transition: stroke .25s; }
+#lab-graph .ledge.fresh { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw-l .6s var(--ease) forwards; animation-delay: calc(var(--i) * .05s); }
+@keyframes draw-l { to { stroke-dashoffset: 0; } }
+#lab-graph .ledge.bad { stroke: #E0301E; stroke-width: 6; stroke-dasharray: 10 6; animation: march .6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -16; } }
+#lab-graph .lnode { cursor: pointer; transform-box: fill-box; transform-origin: center; outline: none; }
+#lab-graph .lnode circle { stroke: var(--ink); stroke-width: 3.5; transition: fill .3s var(--ease); }
+#lab-graph .lnode:hover circle, #lab-graph .lnode:focus circle { stroke: var(--red); stroke-width: 5; }
+#lab-graph .lnode.fresh { animation: pop .45s var(--pop) both; animation-delay: calc(var(--i) * .05s); }
+#lab-graph .lnode.last { animation: bump .45s var(--pop); }
+@keyframes bump { 40% { transform: scale(1.25); } }
+#lab-graph text { font-family: Arial, sans-serif; font-weight: 700; text-anchor: middle; pointer-events: none; }
+@media print { #lab-graph .ledge, #lab-graph .lnode { animation: none !important; stroke-dashoffset: 0 !important; } }

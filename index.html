@@ -285,15 +285,18 @@
 
 <!-- 14 · BANCO DE PRUEBAS · QA -->
 <section class="slide" data-title="Banco de pruebas">
-  <div class="t a">107 pruebas cubren el <em>98,2 %</em> del núcleo</div>
+  <div class="t a">107 pruebas pasan y cubren el <em>98 %</em> del núcleo</div>
   <svg class="dec spin-rev" style="left:1146px;top:34px;width:76px;height:76px"><use href="#pin"/></svg>
   <div class="c">
-    <div class="row" style="margin-bottom:22px">
-      <div class="card yel a pop" style="flex:1;text-align:center;padding:12px;--d:1"><div class="big" data-count="107">107</div>casos</div>
-      <div class="card mint a pop" style="flex:1;text-align:center;padding:12px;--d:2"><div class="big" data-count="8">8</div>módulos</div>
-      <div class="card yel a pop" style="flex:1;text-align:center;padding:12px;--d:3"><div class="big" data-count="98.2" data-dec="1" data-suffix=" %">98,2 %</div>cobertura del núcleo</div>
+    <figure class="shot a left" style="position:absolute;left:0;top:0;width:800px;--d:1">
+      <img src="img/captura_pytest.png" alt="Salida real de pytest: 107 passed, cobertura total 98,11 % sobre src/core" width="800" height="369">
+      <figcaption class="cap">Figura 5. Ejecución real del banco sobre el repositorio (recortada).</figcaption>
+    </figure>
+    <div style="position:absolute;left:830px;top:0;width:322px">
+      <div class="card yel a pop" style="text-align:center;padding:10px;margin-bottom:16px;--d:3"><div class="big" data-count="107">107</div>casos</div>
+      <div class="card mint a pop" style="text-align:center;padding:10px;margin-bottom:16px;--d:4"><div class="big" data-count="8">8</div>módulos</div>
+      <div class="card yel a pop" style="text-align:center;padding:10px;--d:5"><div class="big" data-count="98.11" data-dec="2" data-suffix=" %">98,11 %</div>cobertura</div>
     </div>
-    <div class="term code a" style="--d:4"><span class="line" style="--l:2">$ pytest --cov=src/core</span><span class="line" style="--l:3">collected 107 items</span><span class="line" style="--l:4"><span class="kw">algebra_modular.py  100 %    coloring.py  100 %</span></span><span class="line" style="--l:5">graph.py             97 %    verifier.py   94 %</span><span class="line" style="--l:6"><span class="ok">107 passed in 0.42s</span> <span class="cursor"></span></span></div>
   </div>
   <div class="bar"><i></i><i></i><i></i></div><div class="num">14</div>
 </section>
@@ -355,11 +358,43 @@
   <div class="bar"><i></i><i></i><i></i></div><div class="num">16</div>
 </section>
 
+<!-- 17 · ANEXO INTERACTIVO (preguntas) -->
+<section class="slide" data-title="Anexo interactivo">
+  <div class="t a">Pruébalo: colorea el grafo <em>sin choques</em></div>
+  <svg class="dec spin" style="left:1146px;top:34px;width:76px;height:76px"><use href="#burst"/></svg>
+  <div class="c" id="lab">
+    <div class="lab-left a left" style="--d:1">
+      <svg id="lab-graph" viewBox="0 0 300 256" aria-label="Grafo interactivo"></svg>
+      <div id="lab-log" class="lab-log" aria-live="polite"></div>
+    </div>
+    <div class="lab-right">
+      <div class="lab-group a right" style="--d:2">
+        <button data-set="espoch">ESPOCH 6</button><button data-set="corona">Corona \(S_4^0\)</button><button data-set="k5">\(K_5\)</button><button data-set="c5">\(C_5\)</button>
+      </div>
+      <div id="lab-crit" class="lab-crit a right" style="--d:3">
+        <span>\(P(u,v)\):</span>
+        <label><input type="checkbox" value="doc" checked> docente</label>
+        <label><input type="checkbox" value="pao" checked> PAO</label>
+        <label><input type="checkbox" value="aula" checked> aula</label>
+        <label><input type="checkbox" value="grp" checked> grupo</label>
+      </div>
+      <div class="lab-group a right" style="--d:4">
+        <button data-act="wp" class="act">Welsh-Powell</button><button data-act="ds" class="act">DSatur</button><button data-act="step">Paso ›</button>
+      </div>
+      <div class="lab-group a right" style="--d:5">
+        <button data-act="rot">Rotar \(\tau_1\)</button><button data-act="clear">Limpiar</button>
+      </div>
+      <div id="lab-info" class="card wht lab-info a right" style="--d:6"></div>
+    </div>
+  </div>
+  <div class="bar"><i></i><i></i><i></i></div><div class="num">17</div>
+</section>
+
 </main>
 
 <nav class="nav" aria-label="Navegación">
   <button id="prev" aria-label="Anterior">‹</button>
-  <span class="count" id="count">1 / 16</span>
+  <span class="count" id="count">1 / 17</span>
   <button id="next" aria-label="Siguiente">›</button>
   <button id="full" aria-label="Pantalla completa">⛶</button>
   <button id="ov" aria-label="Vista general">▦</button>
@@ -367,6 +402,7 @@
 
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/katex/auto-render.min.js"></script>
+<script src="js/interactivo.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
