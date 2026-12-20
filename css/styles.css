@@ -312,3 +312,67 @@ body.overview .nav, body.overview .progress { display: none; }
 @keyframes bump { 40% { transform: scale(1.25); } }
 #lab-graph text { font-family: Arial, sans-serif; font-weight: 700; text-anchor: middle; pointer-events: none; }
 @media print { #lab-graph .ledge, #lab-graph .lnode { animation: none !important; stroke-dashoffset: 0 !important; } }
+
+/* ---------- Relleno de espacio (v3) ---------- */
+.fillcol { display: flex; flex-direction: column; justify-content: space-between; }
+.fillcol.even { justify-content: space-evenly; font-size: 34px; }
+.fillcol.even .lab { margin-bottom: 0; }
+
+/* Flujo del objetivo: CSV → G → c → Horario */
+.pipe { display: flex; align-items: center; gap: 6px; }
+.chip {
+  flex: 1; min-width: 0; text-align: center; background: #fff; border: 3px solid var(--ink); border-radius: 14px;
+  padding: 10px 4px; font-weight: 900; font-size: 27px; line-height: 1.1; box-shadow: 4px 4px 0 var(--ink);
+}
+.chip small { display: block; font-size: 17px; font-weight: 700; color: #444; margin-bottom: 4px; }
+.active .chip { animation: pop .5s var(--pop) both, lit 4.8s ease-in-out infinite; animation-delay: calc(.18s + var(--d) * .11s), calc(1.4s + var(--k) * 1.2s); }
+@keyframes lit { 0%, 30%, 100% { background: #fff; } 10%, 20% { background: var(--yel); } }
+.flow { width: 26px; height: 6px; background: var(--ink); position: relative; flex: none; border-radius: 3px; }
+.flow::after { content: ""; position: absolute; right: -4px; top: -6px; border: 9px solid transparent; border-left: 12px solid var(--ink); border-right: 0; }
+
+/* Fuera del alcance */
+.out { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,.55); border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px 16px; }
+.out .x { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 24px; }
+
+/* Pasos de la demostración como bandas */
+.step.band { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px 20px; margin: 0 0 16px; box-shadow: 4px 4px 0 var(--ink); }
+
+/* Traza de Euclides */
+.trace { background: rgba(255,255,255,.6); border: 2.5px solid var(--ink); border-radius: 12px; padding: 10px 16px; font-size: 27px; line-height: 1.5; }
+.trace .tl { display: block; opacity: 0; }
+.active .trace .tl { animation: from-left .45s var(--ease) both; animation-delay: calc(.6s + var(--l) * .35s); }
+
+/* Arquitectura */
+.box { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 8px; padding: 14px 10px; }
+.box > span { font-size: 26px; }
+.arrow { position: relative; }
+.arrow::after { content: ""; position: absolute; left: 4px; top: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 2px solid var(--ink); opacity: 0; }
+.active .arrow::after { animation: packet 1.8s ease-in-out infinite; animation-delay: calc(1.6s + var(--d) * .2s); }
+@keyframes packet { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(28px); } }
+
+/* Guion de demo y cierre */
+.dstep { display: flex; gap: 22px; align-items: center; padding: 16px 26px; }
+.close { display: flex; gap: 24px; align-items: center; padding: 18px 26px; }
+.close > b { width: 200px; flex: none; }
+.hero { display: flex; align-items: center; gap: 28px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 28px; box-shadow: 6px 6px 0 var(--red); }
+.hero-eq { font-size: 44px; font-weight: 700; white-space: nowrap; }
+.hero-txt { font-size: 26px; flex: 1; }
+.sw { display: grid; grid-template-columns: repeat(3, 22px); gap: 5px; flex: none; }
+.sw i { width: 22px; height: 22px; border-radius: 5px; border: 2px solid #fff; }
+.sw i:nth-child(1), .sw i:nth-child(4) { background: var(--yel); } .sw i:nth-child(2), .sw i:nth-child(5) { background: var(--mint); } .sw i:nth-child(3), .sw i:nth-child(6) { background: var(--red); }
+.active .sw i { animation: pulse 2.4s ease-in-out infinite; } .active .sw i:nth-child(2n) { animation-delay: .4s; } .active .sw i:nth-child(3n) { animation-delay: .8s; }
+.eq { display: flex; align-items: center; font-size: 62px; font-weight: 900; color: var(--red); }
+
+/* Tablas más altas y columna de la 14 */
+table.tall td { padding: 24px 14px; }
+table.tall15 td { padding: 21px 14px; }
+.stack14 { display: flex; flex-direction: column; justify-content: space-between; }
+.stack14 .card { padding: 14px 10px !important; margin: 0 !important; }
+
+@media print { .chip, .arrow::after, .sw i, .trace .tl { animation: none !important; opacity: 1 !important; } }
+
+/* ajustes finos v3 */
+.chip { font-size: 22px; padding: 10px 2px; }
+.pipe { gap: 4px; }
+.flow { width: 20px; }
+.step.band { margin-bottom: 12px; padding: 14px 20px; }
